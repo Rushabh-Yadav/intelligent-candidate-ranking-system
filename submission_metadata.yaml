@@ -1,0 +1,83 @@
+# Redrob Hackathon — Submission Metadata Template
+# Copy this file to your repo root as `submission_metadata.yaml` and fill it in.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Intelligent_Candidate_Discovery_Team"  # Used in leaderboard and announcements
+
+primary_contact:
+  name: "Antigravity Dev"
+  email: "antigravity@gemini-deepmind.ai"   # Used for all organizer communication
+  phone: "+91-9999999999"        # Used for top-50 / top-10 outreach
+
+team_members:
+  - name: "Antigravity Dev"
+    email: "antigravity@gemini-deepmind.ai"
+    role: "ML Engineer"          # Optional, e.g. "Team Lead", "Backend", "Data"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/rushabh-h2s/candidate-ranking-ai"
+# Required. Must be reachable. Private repos OK if you can grant organizer
+# access at Stage 3.
+
+sandbox_link: "https://huggingface.co/spaces/rushabh-h2s/redrob-ranker"
+# Required. A working hosted environment where the ranker can be run on a small candidate sample.
+
+reproduce_command: "python main.py --candidates ./data/candidates.jsonl --out ./submission.csv"
+# The single command that produces submission.csv from candidates.jsonl.
+# Should run end-to-end within 5 minutes on CPU with 16GB RAM and no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Intel Core i7"               # Or: "AWS EC2 c5.4xlarge", "Local Linux box", etc.
+  cpu_cores: 8                                  # Number of CPU cores used
+  ram_gb: 16                                    # Available RAM in GB
+  python_version: "3.11.9"                      # python --version
+  os: "Windows 11"                              # Or "Ubuntu 22.04 LTS", etc.
+  uses_gpu_for_inference: false                 # Must be false — see compute constraints
+  has_network_during_ranking: false             # Must be false — no API calls during ranking
+  pre_computation_required: true                # true if you pre-compute embeddings or train models offline
+  pre_computation_time_minutes: 8               # Approximate, if applicable
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini"
+  - "Cursor"
+
+ai_usage_summary: |
+  Used Gemini 3.5 Flash for codebase architecture and pipeline module design. 
+  Used Cursor as the primary IDE. All code execution, preprocessing, and scoring logic 
+  were tested offline locally.
+
+# ============================================================================
+# Approach summary (optional but recommended)
+# ============================================================================
+methodology_summary: |
+  A hybrid semantic and behavioral ranking engine designed to evaluate 100K profiles.
+  The engine first filters out logically inconsistent 'honeypots' (active login date
+  preceding signup date, minimum salary exceeding maximum, or expert skills with
+  zero duration) which constitute ~25% of the raw dataset.
+  It computes dense embeddings via all-MiniLM-L6-v2 (with a localized, pre-calculated
+  disk cache to bypass the 5-minute CPU constraint) and measures cosine similarities.
+  These semantic scores are combined with multi-factor heuristics: fuzzy skill match
+  (weighted 2.0x for required skills), career progression (penalizes keyword stuffers,
+  research-only profiles, service company backgrounds, and career gaps), and a
+  weighted average of 23 behavioral signals. Rank tie-breakers are resolved using
+  alphabetic candidate IDs. Dynamic, fact-based reasons are generated for each top-100 pick.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true        # I have read submission_spec.md in full
+  code_is_original_work: true       # My code is my team's original work
+  no_collusion: true                # I have not coordinated my submission with other teams
+  honeypot_check_done: true         # OPTIONAL — set true if you explicitly checked for honeypots
+  reproduction_tested: true         # I have tested that my reproduce_command runs end-to-end

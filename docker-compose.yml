@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ranking-app:
+    build: .
+    container_name: candidate-ranking-ai
+    ports:
+      - "8501:8501"
+    volumes:
+      - .hf_cache:/app/.hf_cache
+      - ./models:/app/models
+    environment:
+      - HF_HOME=/app/.hf_cache
+      - TEMP=/app/tmp
+      - TMP=/app/tmp
+    restart: always

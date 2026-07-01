@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Hugging Face and temporary caches
+.hf_cache/
+.pip_cache/
+tmp/
+
+# Data files (candidates.jsonl is 487MB and exceeds GitHub's 100MB limit)
+data/candidates.jsonl
+data/temp_*
+data/test_submission.csv
+
+# Large models / embedding archives
+models/candidate_embeddings.npz
+models/candidate_ids.json
